@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-4">Sewing Machine Shop Billing</h1>
+  <p class="lead">Create and manage customers, products, quotations, estimates, invoices, and repair receipts.</p>
+  <div class="row mt-5">
+    <div class="col-md-4 mb-3"><a class="btn btn-primary btn-lg w-100" href="{{ url_for('customers') }}">Customers</a></div>
+    <div class="col-md-4 mb-3"><a class="btn btn-primary btn-lg w-100" href="{{ url_for('products') }}">Products</a></div>
+    <div class="col-md-4 mb-3"><a class="btn btn-primary btn-lg w-100" href="{{ url_for('documents') }}">Documents</a></div>
+  </div>
+</div>
+{% endblock %}

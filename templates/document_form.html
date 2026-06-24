@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create Document</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Customer</label>
+    <select name="customer_id" class="form-select" required>
+      <option value="">Select customer</option>
+      {% for customer in customers %}
+      <option value="{{ customer.id }}">{{ customer.name }} ({{ customer.id }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Document type</label>
+    <select name="type" class="form-select">
+      <option value="quote">Quotation</option>
+      <option value="estimate">Estimate</option>
+      <option value="invoice">Invoice</option>
+      <option value="repair">Repair Receipt</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Notes / repair details</label>
+    <textarea class="form-control" name="notes" rows="3"></textarea>
+  </div>
+  {% for index in range(1, 6) %}
+  <div class="border rounded p-3 mb-3">
+    <div class="mb-2"><strong>Line item {{ index }}</strong></div>
+    <div class="row g-3">
+      <div class="col-md-5"><input class="form-control" name="item_name_{{ index }}" placeholder="Item name"></div>
+      <div class="col-md-2"><input class="form-control" name="item_qty_{{ index }}" placeholder="Qty"></div>
+      <div class="col-md-3"><input class="form-control" name="item_price_{{ index }}" placeholder="Unit price"></div>
+    </div>
+  </div>
+  {% endfor %}
+  <button class="btn btn-primary">Create</button>
+</form>
+{% endblock %}

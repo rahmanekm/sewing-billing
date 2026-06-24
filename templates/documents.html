@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Documents</h2>
+  <a class="btn btn-success" href="{{ url_for('create_document') }}">Create Document</a>
+</div>
+{% if documents %}
+<table class="table table-bordered table-hover">
+  <thead>
+    <tr><th>ID</th><th>Type</th><th>Customer</th><th>Total</th><th>Created</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for doc in documents %}
+    <tr>
+      <td>{{ doc.id }}</td>
+      <td>{{ doc.type.title() }}</td>
+      <td>{{ doc.customer_name }}</td>
+      <td>{{ doc.total }}</td>
+      <td>{{ doc.created_at }}</td>
+      <td><a class="btn btn-sm btn-primary" href="{{ url_for('view_document', doc_id=doc.id) }}">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No documents found.</p>
+{% endif %}
+{% endblock %}

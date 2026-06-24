@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ document.type.title() }} {{ document.id }}</h2>
+<div class="mb-3"><strong>Customer:</strong> {{ document.customer_name }}</div>
+<div class="mb-3"><strong>Created:</strong> {{ document.created_at }}</div>
+{% if document.notes %}<div class="mb-3"><strong>Notes:</strong><br>{{ document.notes }}</div>{% endif %}
+<table class="table table-bordered">
+  <thead>
+    <tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Subtotal</th></tr>
+  </thead>
+  <tbody>
+    {% for item in document.items %}
+    <tr>
+      <td>{{ item.name }}{% if item.sku %} ({{ item.sku }}){% endif %}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.unit_price }}</td>
+      <td>{{ item.subtotal }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="text-end"><strong>Total:</strong> {{ document.total }}</div>
+{% endblock %}
